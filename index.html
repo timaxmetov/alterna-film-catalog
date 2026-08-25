@@ -648,6 +648,133 @@ body.locked{overflow:hidden;}
   .my-form .fld.wide,.my-add{grid-column:span 1;}
 }
 </style>
+<style id="theme-style">
+/* ============ ТЕМЫ ========================================================
+   По умолчанию светлая, тёмная включается атрибутом data-theme="dark"
+   на корневом элементе. Все цвета, зависящие от темы, идут через переменные.
+   ========================================================================= */
+:root{
+  color-scheme:light;
+  --bg:#f3f4f7;
+  --panel:#ffffff;
+  --panel2:#eceef3;
+  --panel3:#e0e3ea;
+  --ink:#15161c;
+  --muted:#5d6273;
+  --border:rgba(16,18,28,.12);
+  --border2:rgba(16,18,28,.2);
+  --side-bg:#ffffff;
+  --acc-text:#6d28d9;            /* акцентный текст: кислотный на белом нечитаем */
+  --chart-accent:#6d28d9;        /* линии графиков, активные рамки */
+  --chart-accent-rgb:109,40,217;
+  --on-accent:#ffffff;
+  --grid-line:rgba(16,18,28,.14);
+  --star-off:#c6c9d4;
+  --star-on:#e0a112;
+  --slide-light-bg:#e9eaee;
+  --shadow:0 18px 44px rgba(20,22,35,.14);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b0b0d;
+  --panel:#141417;
+  --panel2:#1d1d22;
+  --panel3:#26262d;
+  --ink:#f5f5f7;
+  --muted:#9a9aa6;
+  --border:rgba(255,255,255,.09);
+  --border2:rgba(255,255,255,.16);
+  --side-bg:#08080a;
+  --acc-text:#e6ff4a;
+  --chart-accent:#e6ff4a;
+  --chart-accent-rgb:230,255,74;
+  --on-accent:#0b0b0d;
+  --grid-line:rgba(255,255,255,.09);
+  --star-off:#3a3a44;
+  --star-on:#e6ff4a;
+  --slide-light-bg:#ececed;
+  --shadow:0 24px 60px rgba(0,0,0,.55);
+}
+
+body{background:var(--bg);background-image:
+  radial-gradient(circle at 88% -10%, rgba(230,255,74,.16), transparent 40%),
+  radial-gradient(circle at -5% 105%, rgba(109,40,217,.13), transparent 44%);}
+:root[data-theme="dark"] body{background-image:
+  radial-gradient(circle at 88% -10%, rgba(230,255,74,.10), transparent 45%),
+  radial-gradient(circle at -5% 105%, rgba(123,47,247,.14), transparent 45%);}
+::-webkit-scrollbar-thumb{background:var(--border2);}
+
+/* ---------- Кнопка переключения темы ---------- */
+.theme-btn{display:flex;align-items:center;gap:9px;width:100%;margin-bottom:16px;cursor:pointer;
+  background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;
+  color:var(--muted);font-size:12.5px;font-weight:700;font-family:inherit;text-align:left;
+  transition:background .18s,color .18s,transform .18s,border-color .18s;}
+.theme-btn:hover{color:var(--ink);border-color:var(--chart-accent);transform:translateX(2px);}
+.theme-btn .tb-ico{width:22px;height:22px;flex:none;border-radius:8px;background:var(--acid);color:#0b0b0d;
+  display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;}
+
+/* ---------- Сайдбар и общая типографика ---------- */
+.sidebar{background:var(--side-bg);}
+.side-label,.flabel,.hint,.found-note,.m-label,.m-tip,footer.foot,.mi-del{color:var(--muted);}
+.brand-sub,.kb-help,.pop-kicker,.lvl-item.active .lc{color:var(--acc-text);}
+.faq-item.open .faq-q{color:var(--acc-text);}
+.stat-box b{color:var(--acc-text);}
+.side-search:focus-within{border-color:var(--chart-accent);box-shadow:0 0 0 3px rgba(var(--chart-accent-rgb),.14);}
+.lvl-dot{background:var(--chart-accent);box-shadow:0 0 0 4px rgba(var(--chart-accent-rgb),.15);}
+.lvl-item.active{border-color:var(--chart-accent);}
+.logo svg rect,.logo svg path{stroke:#0b0b0d;}
+
+/* ---------- Тексты, которые были жёстко белыми ---------- */
+.found b{color:var(--ink);}
+.lvl-item.active{color:var(--ink);}
+.nav-btn.active{color:#0b0b0d;}
+.vtoggle button.active{color:#0b0b0d;}
+
+/* ---------- Активные состояния и рамки ---------- */
+.card:hover,.row:hover,.my-item:hover,.stat-box:hover,.faq-item.open{border-color:var(--chart-accent);}
+.reset:hover{color:var(--acc-text);border-color:var(--chart-accent);}
+.toast.dark{border:1px solid var(--border2);}
+.tb-search:focus-within{border-color:var(--chart-accent);}
+
+/* ---------- Светлый слайд дека ---------- */
+.slide-light{background:var(--slide-light-bg);border:1px solid var(--border);}
+
+/* ---------- Радар на визуальной карте ---------- */
+.radar .grid-line,.radar .axis{stroke:var(--grid-line);}
+.radar text{fill:var(--muted);}
+.radar .shape{fill:rgba(var(--chart-accent-rgb),.2);stroke:var(--chart-accent);}
+.radar .dot{fill:var(--chart-accent);}
+
+/* ---------- Оценки ---------- */
+.stars b{color:var(--star-off);}
+.stars b.on{color:var(--star-on);}
+
+/* ---------- Каталог в светлой теме ---------- */
+:root:not([data-theme="dark"]) .keybar{border-color:var(--border);}
+:root:not([data-theme="dark"]) .card{box-shadow:0 2px 10px rgba(20,22,35,.05);}
+:root:not([data-theme="dark"]) .card:hover{box-shadow:0 18px 36px rgba(20,22,35,.14);}
+:root:not([data-theme="dark"]) .row:hover{background:var(--panel2);}
+:root:not([data-theme="dark"]) .fav{background:rgba(11,11,13,.55);}
+:root:not([data-theme="dark"]) .b-lvl{background:var(--acid);color:#0b0b0d;}
+:root:not([data-theme="dark"]) .modal{background:rgba(20,22,35,.55);}
+:root:not([data-theme="dark"]) .modal-box{box-shadow:0 30px 70px rgba(20,22,35,.3);}
+:root:not([data-theme="dark"]) .lvl-head hr{border-color:var(--border);}
+:root:not([data-theme="dark"]) .toasts .toast{box-shadow:0 18px 40px rgba(20,22,35,.22);}
+:root:not([data-theme="dark"]) .pop{box-shadow:0 22px 50px rgba(20,22,35,.2);}
+:root:not([data-theme="dark"]) .stat-box{background:var(--panel);}
+:root:not([data-theme="dark"]) .stat-box:hover{background:var(--panel);}
+:root:not([data-theme="dark"]) .slide-dark{box-shadow:0 2px 14px rgba(20,22,35,.05);}
+:root:not([data-theme="dark"]) .my-thumb{color:rgba(255,255,255,.95);}
+:root:not([data-theme="dark"]) .empty-box{background:var(--panel);}
+:root:not([data-theme="dark"]) .map-card,
+:root:not([data-theme="dark"]) .faq-item,
+:root:not([data-theme="dark"]) .toolbar,
+:root:not([data-theme="dark"]) .keybar{box-shadow:0 2px 12px rgba(20,22,35,.05);}
+</style>
+<script>
+/* тема применяется до отрисовки, чтобы не мигала */
+(function(){try{var t=localStorage.getItem("alterna-theme");document.documentElement.dataset.theme=(t==="dark")?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}})();
+</script>
 </head>
 <body>
 <div id="intro">
@@ -672,6 +799,9 @@ body.locked{overflow:hidden;}
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input id="search" type="text" placeholder="Название, режиссёр, жанр...">
     </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-pressed="false" title="Переключить светлую и тёмную тему">
+      <span class="tb-ico">☾</span><span class="tb-txt">Тёмная тема</span>
+    </button>
     <div class="nav" id="nav"></div>
     <div id="lvlBlock" style="display:none">
       <div class="side-label">Выберите уровень</div>
@@ -2246,9 +2376,12 @@ const META={"50m2|2021":{"img":"https://upload.wikimedia.org/wikipedia/tr/d/d2/5
     /* --- десятилетия --- */
     const decs = Object.keys(byDec).sort();
     const maxD = Math.max.apply(null, decs.map(d => byDec[d]));
+    const css = getComputedStyle(document.documentElement);
+    const accRgb = (css.getPropertyValue('--chart-accent-rgb') || '230,255,74').trim();
     const heat = decs.map(d => {
       const a = 0.16 + 0.84 * byDec[d] / maxD;
-      return '<div style="background:rgba(230,255,74,' + a.toFixed(2) + ');color:' + (a > .5 ? '#0b0b0d' : '#f5f5f7') + '">' +
+      return '<div style="background:rgba(' + accRgb + ',' + a.toFixed(2) + ');color:' +
+        (a > .5 ? 'var(--on-accent)' : 'var(--ink)') + '">' +
         '<b>' + byDec[d] + '</b><span>' + d + '-е</span></div>';
     }).join('');
 
@@ -2361,10 +2494,33 @@ const META={"50m2|2021":{"img":"https://upload.wikimedia.org/wikipedia/tr/d/d2/5
     w.appendChild(b);
   };
 
+  /* ================= 6. Светлая и тёмная тема ========================= */
+  function paintTheme(){
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const b = document.getElementById('themeBtn');
+    if (b){
+      b.querySelector('.tb-ico').textContent = dark ? '☀' : '☾';
+      b.querySelector('.tb-txt').textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', dark ? '#0b0b0d' : '#f3f4f7');
+  }
+  window.toggleTheme = function(){
+    const r = document.documentElement;
+    const dark = r.dataset.theme === 'dark';
+    r.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('alterna-theme', r.dataset.theme); } catch(e){}
+    paintTheme();
+    if (st.view === 'map') mapRender();
+    toast(dark ? 'Включена светлая тема' : 'Включена тёмная тема', true);
+  };
+
   fillSelects();
   renderNav();
   render();
   myRender();
+  paintTheme();
 })();
 </script>
 </body>
